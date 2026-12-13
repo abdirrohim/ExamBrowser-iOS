@@ -1,18 +1,21 @@
-name: ExamBrowser
+name: ExamBrowseriOS
 options:
-  bundleIdPrefix: com.sekolah
+  bundleIdPrefix: sch.id.smpntu1tanatidung
+  deploymentTarget:
+    iOS: "15.0"
 targets:
-  ExamBrowser:
+  ExamBrowseriOS:
     type: application
     platform: iOS
-    deploymentTarget: "14.0"
     sources:
-      - ViewController.swift
-      - AppDelegate.swift
+      - path: AppDelegate.swift
+      - path: ViewController.swift
     info:
       path: Info.plist
       properties:
-        CFBundleDisplayName: ExamBrowser
-        UISRequiresFullScreen: true
-        UILaunchStoryboardName: ""
-        UIApplicationSupportsIndirectInputEvents: true
+        CFBundleDisplayName: CBT SMPN TU 1
+        UIRequiresFullScreen: true
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+        UISupportedInterfaceOrientations~ipad:
+          - UIInterfaceOrientationPortrait
