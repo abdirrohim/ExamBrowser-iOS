@@ -7,10 +7,7 @@ jobs:
     runs-on: macos-latest
     steps:
       - name: Ambil Kode
-        run: |
-          curl -L https://github.com -o repo.zip
-          unzip -q repo.zip
-          cp -r ExamBrowser-iOS-main/* .
+        uses: actions/checkout@v4
 
       - name: Buat Proyek Xcode Otomatis
         run: |
@@ -19,9 +16,9 @@ jobs:
 
       - name: Build Aplikasi (.ipa)
         run: |
-          xcodebuild -project ExamBrowser.xcodeproj -scheme ExamBrowser -configuration Release -sdk iphoneos CODE_SIGNING_ALLOWED=NO build
+          xcodebuild -project ExamBrowser.xcodeproj -scheme ExamBrowser -configuration Release -sdk iphoneos CODE_SIGNING_ALLOWED=NO CONFIGURATION_BUILD_DIR=build build
           mkdir -p Payload
-          cp -r build/Release-iphoneos/ExamBrowser.app Payload/
+          cp -r build/ExamBrowser.app Payload/
           zip -r ExamBrowser-unsigned.ipa Payload
 
       - name: Simpan Hasil File .ipa
