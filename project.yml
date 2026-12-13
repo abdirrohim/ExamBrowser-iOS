@@ -1,0 +1,18 @@
+name: ExamBrowser
+options:
+  bundleIdPrefix: com.sekolah
+targets:
+  ExamBrowser:
+    type: application
+    platform: iOS
+    deploymentTarget: "14.0"
+    sources:
+      - ViewController.swift
+      - AppDelegate.swift
+    info:
+      path: Info.plist
+      properties:
+        CFBundleDisplayName: ExamBrowser
+        UISRequiresFullScreen: true
+        UILaunchStoryboardName: ""
+        UIApplicationSupportsIndirectInputEvents: true
