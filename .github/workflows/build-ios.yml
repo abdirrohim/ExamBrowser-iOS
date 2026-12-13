@@ -8,9 +8,9 @@ jobs:
     steps:
       - name: Ambil Kode
         run: |
-          curl -L https://github.com{{ github.repository }}/archive/refs/heads/main.zip -o repo.zip
+          curl -L https://github.com -o repo.zip
           unzip -q repo.zip
-          cp -r *-main/* .
+          cp -r ExamBrowser-iOS-main/* .
 
       - name: Buat Proyek Xcode Otomatis
         run: |
