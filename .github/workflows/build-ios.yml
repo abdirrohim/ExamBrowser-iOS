@@ -10,16 +10,10 @@ jobs:
     runs-on: macos-latest
 
     steps:
-      - name: Init SHA256 repository
+      - name: Clone SHA-256 repository
         run: |
           rm -rf "${{ github.workspace }}"
-          mkdir -p "${{ github.workspace }}"
-          git init --object-format=sha256 "${{ github.workspace }}"
-
-      - name: Checkout repository
-        uses: actions/checkout@v4
-        with:
-          ref: main
+          /usr/bin/git clone --branch main --depth 1 "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" "${{ github.workspace }}"
 
       - name: Select Xcode version
         run: sudo xcode-select -switch /Applications/Xcode.app/Contents/Developer
