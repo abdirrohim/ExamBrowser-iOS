@@ -12,8 +12,10 @@ jobs:
     steps:
       - name: Clone SHA-256 repository
         run: |
+          cd /Users/runner/work
           rm -rf "${{ github.workspace }}"
           /usr/bin/git clone --branch main --depth 1 "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" "${{ github.workspace }}"
+          cd "${{ github.workspace }}"
 
       - name: Select Xcode version
         run: sudo xcode-select -switch /Applications/Xcode.app/Contents/Developer
