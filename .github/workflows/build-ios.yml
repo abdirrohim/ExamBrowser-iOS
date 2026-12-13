@@ -1,0 +1,28 @@
+name: Build iOS App
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - name: Ambil Kode
+        uses: actions/checkout@v4
+
+      - name: Buat Proyek Xcode Otomatis
+        run: |
+          brew install xcodegen
+          xcodegen generate
+
+      - name: Build Aplikasi (.ipa)
+        run: |
+          xcodebuild -project ExamBrowser.xcodeproj -scheme ExamBrowser -configuration Release -sdk iphoneos CODE_SIGNING_ALLOWED=NO build
+          mkdir -p Payload
+          cp -r build/Release-iphoneos/ExamBrowser.app Payload/
+          zip -r ExamBrowser-unsigned.ipa Payload
+
+      - name: Simpan Hasil File .ipa
+        uses: actions/upload-artifact@v4
+        with:
+          name: ExamBrowser-iOS
+          path: ExamBrowser-unsigned.ipa
