@@ -7,7 +7,10 @@ jobs:
     runs-on: macos-latest
     steps:
       - name: Ambil Kode
-        uses: actions/checkout@v4
+        run: |
+          curl -L https://github.com{{ github.repository }}/archive/refs/heads/main.zip -o repo.zip
+          unzip -q repo.zip
+          cp -r *-main/* .
 
       - name: Buat Proyek Xcode Otomatis
         run: |
