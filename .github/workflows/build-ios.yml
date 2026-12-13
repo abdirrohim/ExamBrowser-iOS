@@ -1,28 +1,45 @@
-name: Build iOS App
+name: Build iOS WebView CBT
+
 on:
+  push:
+    branches: [ "main" ]
   workflow_dispatch:
 
 jobs:
-  build:
+  build-simulator:
     runs-on: macos-latest
+
     steps:
-      - name: Ambil Kode
+      - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Buat Proyek Xcode Otomatis
+      - name: Select Xcode version
+        run: sudo xcode-select -switch /Applications/Xcode.app/Contents/Developer
+
+      - name: Install XcodeGen & Generate Project
         run: |
           brew install xcodegen
           xcodegen generate
 
-      - name: Build Aplikasi (.ipa)
+      - name: Build for iOS Simulator
         run: |
-          xcodebuild -project ExamBrowser.xcodeproj -scheme ExamBrowser -configuration Release -sdk iphoneos CODE_SIGNING_ALLOWED=NO CONFIGURATION_BUILD_DIR=build build
-          mkdir -p Payload
-          cp -r build/ExamBrowser.app Payload/
-          zip -r ExamBrowser-unsigned.ipa Payload
+          xcodebuild \
+            -project ExamBrowseriOS.xcodeproj \
+            -scheme ExamBrowseriOS \
+            -configuration Release \
+            -sdk iphonesimulator \
+            -derivedDataPath build_sim \
+            CODE_SIGNING_ALLOWED=NO \
+            build
 
-      - name: Simpan Hasil File .ipa
+      - name: Package Simulator .app
+        run: |
+          mkdir -p artifact_out
+          cp -R build_sim/Build/Products/Release-iphonesimulator/ExamBrowseriOS.app artifact_out/
+          cd artifact_out && zip -r ../ExamBrowseriOS-Simulator.zip ExamBrowseriOS.app
+
+      - name: Upload Simulator Build Artifact
         uses: actions/upload-artifact@v4
         with:
-          name: ExamBrowser-iOS
-          path: ExamBrowser-unsigned.ipa
+          name: ExamBrowseriOS-Simulator
+          path: ExamBrowseriOS-Simulator.zip
